@@ -1,0 +1,10 @@
+stages:
+    - build
+    - deploy
+
+docker-image:
+    stage: build
+    script:
+        - docker --version
+        
+
