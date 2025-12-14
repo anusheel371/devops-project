@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-project
+  template:
+    metadata:
+      labels:
+        app: devops-project
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: devops-project
+          image: 616085821238.dkr.ecr.ap-south-1.amazonaws.com/devops-project:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+
