@@ -5,9 +5,6 @@ stages:
 docker-image:
     stage: build
     script:
-        - docker --version
-        - whoami
-    tags:
-        - devops
+        - echo "Hello"
         
 
