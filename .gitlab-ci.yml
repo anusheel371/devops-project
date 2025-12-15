@@ -14,8 +14,10 @@ docker-build:
     - devops
   before_script:
     - echo "Logging in to Amazon ECR"
-    - aws ecr get-login-password --region $AWS_REGION |
-    - docker login --username AWS --password-stdin $ECR_REGISTRY
+    - |
+      aws ecr get-login-password --region ap-south-1 \
+        | docker login --username AWS --password-stdin $ECR_REGISTRY
+
 
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest -f docker/Dockerfile .
