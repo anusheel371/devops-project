@@ -2,9 +2,16 @@ stages:
   - build
   - deploy
 
+variables:
+  IMAGE_NAME: devops-project
+  ECR_REGISTRY: 616085821238.dkr.ecr.ap-south-1.amazonaws.com
+  IMAGE_TAG: $CI_PIPELINE_IID
+
 docker-image:
   stage: build
-  script:
-    - echo "Hello"
   tags:
     - devops
+  script:
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG -f docker/Dockerfile .
+    - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+    - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
