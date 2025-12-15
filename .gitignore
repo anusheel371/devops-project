@@ -14,7 +14,7 @@ temp/
 secrets/
 credentials/
 config/secrets.yml
-node_modules/
+app/node_modules/
 vendor/
 .venv/
 venv/
@@ -23,5 +23,6 @@ coverage/
 reports/
 *.kubeconfig
 *.pid
+
 
 
