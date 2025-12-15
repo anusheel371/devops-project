@@ -25,6 +25,10 @@ git commit -m "New Changes"
 echo "Committing changes..."
 sleep 1s
 
+git pull --rebase origin main
+echo "Pulling the changes into local repo"
+sleep 1s
+
 git push -u origin "$BRANCH_NAME"
 echo "Pushing changes to branch: $BRANCH_NAME"
 sleep 1s
