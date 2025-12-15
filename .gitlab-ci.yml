@@ -35,7 +35,6 @@ kubernetes:
     - devops
   before_script:
     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-    - echo "PATH is: $PATH"
     - which minikube
     - minikube version
     - echo "Starting Minikube"
