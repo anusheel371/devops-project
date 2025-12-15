@@ -134,7 +134,7 @@ p {
     </div>
 
     <div class="footer">
-      Built with ❤️ by <span>Anusheel</span> · Running on port 5000
+      Built with ❤️ by <span>Anusheel</span> 
     </div>
   </div>
 </body>
