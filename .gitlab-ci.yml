@@ -8,43 +8,39 @@ variables:
   IMAGE_TAG: $CI_PIPELINE_IID
   AWS_REGION: ap-south-1
 
-before_script:
-  - echo "Logging in to Amazon ECR"
-  - aws ecr get-login-password --region $AWS_REGION |
-    docker login --username AWS --password-stdin $ECR_REGISTRY
-  - sleep 5s
-  - minikube start --driver=docker --force --interactive=false
-tags:
-    - devops
-
-
-
 docker-build:
   stage: build
   tags:
     - devops
+  before_script:
+    - echo "Logging in to Amazon ECR"
+    - aws ecr get-login-password --region $AWS_REGION |
+    - docker login --username AWS --password-stdin $ECR_REGISTRY
+
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest -f docker/Dockerfile .
     - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest
     - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - docker push $ECR_REGISTRY/$IMAGE_NAME:latest
-
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 kubernetes:
   stage: deploy
   tags:
     - devops
+  before_script:
+    - echo "Starting Minikube"
+    - aws ecr get-login-password --region $AWS_REGION 
+    - minikube start --driver=docker --force --interactive=false
+
   script:
     - echo "Creating Deployment"
     - sleep 3s
     - kubectl apply -f k8s/deployment.yaml
-    - echo "Creating service"
+    - echo "Creating Service"
     - sleep 3s
     - kubectl apply -f k8s/service.yaml
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-
-
+    - if: '$CI_COMMIT_BRANCH == "main"'
