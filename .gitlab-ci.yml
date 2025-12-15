@@ -13,7 +13,6 @@ before_script:
   - aws ecr get-login-password --region $AWS_REGION |
     docker login --username AWS --password-stdin $ECR_REGISTRY
   - sleep 5s
-  - echo "Open Docker Desktop"
   - minikube start --driver=docker --force --interactive=false
 
 
