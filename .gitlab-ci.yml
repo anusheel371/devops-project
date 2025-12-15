@@ -1,53 +1,53 @@
-stages:
-  - build
-  - deploy
+# stages:
+#   - build
+#   - deploy
 
-variables:
-  IMAGE_NAME: devops-project
-  ECR_REGISTRY: 616085821238.dkr.ecr.ap-south-1.amazonaws.com
-  IMAGE_TAG: $CI_PIPELINE_IID
-  AWS_REGION: ap-south-1
+# variables:
+#   IMAGE_NAME: devops-project
+#   ECR_REGISTRY: 616085821238.dkr.ecr.ap-south-1.amazonaws.com
+#   IMAGE_TAG: $CI_PIPELINE_IID
+#   AWS_REGION: ap-south-1
 
-docker-build:
-  stage: build
-  tags:
-    - devops
-  before_script:
-    - echo "Logging in to Amazon ECR"
-    - |
-      aws ecr get-login-password --region ap-south-1 \
-        | docker login --username AWS --password-stdin $ECR_REGISTRY
-
-
-  script:
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest -f docker/Dockerfile .
-    - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
-    - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest
-    - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
-    - docker push $ECR_REGISTRY/$IMAGE_NAME:latest
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+# docker-build:
+#   stage: build
+#   tags:
+#     - devops
+#   before_script:
+#     - echo "Logging in to Amazon ECR"
+#     - |
+#       aws ecr get-login-password --region ap-south-1 \
+#         | docker login --username AWS --password-stdin $ECR_REGISTRY
 
 
-kubernetes:
-  stage: deploy
-  tags:
-    - devops
-  before_script:
-    - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-    - which minikube
-    - minikube version
-    - echo "Starting Minikube"
-    - minikube start --driver=docker --force --interactive=false
-    - kubectl version --client
+#   script:
+#     - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest -f docker/Dockerfile .
+#     - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+#     - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest
+#     - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+#     - docker push $ECR_REGISTRY/$IMAGE_NAME:latest
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
 
-  script:
-    - echo "Creating Deployment"
-    - sleep 3s
-    - kubectl apply -f k8s/deployment.yaml
-    - echo "Creating Service"
-    - sleep 3s
-    - kubectl apply -f k8s/service.yaml
 
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+# kubernetes:
+#   stage: deploy
+#   tags:
+#     - devops
+#   before_script:
+#     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
+#     - which minikube
+#     - minikube version
+#     - echo "Starting Minikube"
+#     - minikube start --driver=docker --force --interactive=false
+#     - kubectl version --client
+
+#   script:
+#     - echo "Creating Deployment"
+#     - sleep 3s
+#     - kubectl apply -f k8s/deployment.yaml
+#     - echo "Creating Service"
+#     - sleep 3s
+#     - kubectl apply -f k8s/service.yaml
+
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
