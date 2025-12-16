@@ -1,76 +1,74 @@
-# stages:
-#   - build
-#   - deploy
-#   - monitoring
+stages:
+  - build
+  - deploy
+  - monitoring
 
 
-# variables:
-#   IMAGE_NAME: devops-project
-#   ECR_REGISTRY: 616085821238.dkr.ecr.ap-south-1.amazonaws.com
-#   AWS_REGION: ap-south-1
+variables:
+  IMAGE_NAME: devops-project
+  ECR_REGISTRY: 616085821238.dkr.ecr.ap-south-1.amazonaws.com
+  AWS_REGION: ap-south-1
 
-# docker-build:
-#   stage: build
-#   tags:
-#     - devops
-#   before_script:
-#     - echo "Logging in to Amazon ECR"
-#     - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
-
-
+docker-build:
+  stage: build
+  tags:
+    - devops
+  before_script:
+    - echo "Logging in to Amazon ECR"
+    - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
 
 
 
-#   script:
-#     - docker build -t $IMAGE_NAME:latest -f docker/Dockerfile .
-#     # - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
-#     - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest
-#     # - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
-#     - docker push $ECR_REGISTRY/$IMAGE_NAME:latest
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == "main"'
 
 
-# kubernetes:
-#   stage: deploy
-#   tags:
-#     - devops
-#   before_script:
-#     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-#   script:
-#     - minikube start --driver=docker --force --interactive=false
-#     - kubectl delete secret ecr-secret --ignore-not-found || true
-#     - kubectl create secret docker-registry ecr-secret --docker-server=$ECR_REGISTRY --docker-username=AWS --docker-password="$(aws ecr get-login-password --region $AWS_REGION)"
-#     - kubectl apply -f k8s/deployment.yaml 
-#     - kubectl apply -f k8s/service.yaml
-#     - echo "App has been deployed!" 
-#     - kubectl get svc
-#     - echo "Kindly go to your MAC terminal and run the below command ⬇" 
-#     - echo "minikube service devops-project-service"
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - docker build -t $IMAGE_NAME:latest -f docker/Dockerfile .
+    - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest    
+    - docker push $ECR_REGISTRY/$IMAGE_NAME:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+
+kubernetes:
+  stage: deploy
+  tags:
+    - devops
+  before_script:
+    # - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
+  script:
+    - minikube start --driver=docker --force --interactive=false
+    - kubectl delete secret ecr-secret --ignore-not-found || true
+    - kubectl create secret docker-registry ecr-secret --docker-server=$ECR_REGISTRY --docker-username=AWS --docker-password="$(aws ecr get-login-password --region $AWS_REGION)"
+    - kubectl apply -f k8s/deployment.yaml 
+    - kubectl apply -f k8s/service.yaml
+    - echo "App has been deployed!" 
+    - kubectl get svc
+    - echo "Kindly go to your MAC terminal and run the below command ⬇" 
+    - echo "minikube service devops-project-service"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 
   
   
-# monitoring:
-#   stage: monitoring
-#   tags:
-#     - devops
-#   before_script:
-#     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-#   script:
-#     - echo "Deploying Grafana"
-#     - kubectl apply -f monitoring/grafana.yaml     
-#     - kubectl apply -f monitoring/grafana-svc.yaml  
-#     - echo "Waiting a bit..."
-#     - sleep 60s
-#     - echo "Grafana is ready!"
-#     - kubectl get svc
-#     - echo "Access grafana using the below command on your MAC terminal ⬇ "
-#     - echo "minikube service grafana"
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == "main"'
+monitoring:
+  stage: monitoring
+  tags:
+    - devops
+  before_script:
+    # - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
+  script:
+    - echo "Deploying Grafana"
+    - kubectl apply -f monitoring/grafana.yaml     
+    - kubectl apply -f monitoring/grafana-svc.yaml  
+    - echo "Waiting a bit..."
+    - sleep 60s
+    - echo "Grafana is ready!"
+    - kubectl get svc
+    - echo "Access grafana using the below command on your MAC terminal ⬇ "
+    - echo "minikube service grafana"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 
 
