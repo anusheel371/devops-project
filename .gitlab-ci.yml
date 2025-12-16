@@ -62,8 +62,8 @@ monitoring:
     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
   script:
     - echo "Deploying Grafana"
-    - kubectl apply -f grafana.yaml     
-    - kubectl apply -f grafana-svc.yaml  
+    - kubectl apply -f monitoring/grafana.yaml     
+    - kubectl apply -f monitoring/grafana-svc.yaml  
     - echo "Waiting a bit..."
     - sleep 60s
     - echo "Grafana is ready!"
