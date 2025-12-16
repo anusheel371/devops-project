@@ -63,8 +63,8 @@
 #     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
 #   script:
 #     - echo "Deploying Prometheus and Grafana inside the cluster"
-#     - kubectl apply -f prometheus.yaml   
-#     - kubectl apply -f grafana-simple.yaml
+#     - kubectl apply -f grafana.yaml   
+#     - kubectl apply -f grafana-svc.yaml
 #     - echo "Waiting for pods to be ready..."
 #     - sleep 60s 
 #     - echo "Monitoring stack is ready!"
