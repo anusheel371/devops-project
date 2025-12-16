@@ -85,7 +85,8 @@ monitoring:
     - sleep 60s
     - echo "Grafana is ready!"
     - minikube get svc
-    - echo "Kindly go to your MAC terminal and run the command 'minikube service grafana' "
+    - echo "Access your app using the below command on your MAC terminal ⬇ "
+    - echo "minikube service devops-project-service"
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
