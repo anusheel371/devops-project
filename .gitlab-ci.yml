@@ -1,6 +1,8 @@
 # stages:
 #   - build
 #   - deploy
+#   - monitoring
+
 
 # variables:
 #   IMAGE_NAME: devops-project
@@ -49,5 +51,26 @@
 #     - sleep 3s
 #     - kubectl apply -f k8s/service.yaml
 
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+  
+  
+# monitoring:
+#   stage: monitoring
+#   tags:
+#     - devops
+#   before_script:
+#     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
+#   script:
+#     - echo "Deploying Prometheus and Grafana inside the cluster"
+#     - kubectl apply -f prometheus.yaml   
+#     - kubectl apply -f grafana-simple.yaml
+#     - echo "Waiting for pods to be ready..."
+#     - sleep 60s 
+#     - echo "Monitoring stack is ready!"
+#     - echo "Access Prometheus:"
+#     - minikube service prometheus -n monitoring --url
+#     - echo "Access Grafana:"
+#     - minikube service grafana --url
 #   rules:
 #     - if: '$CI_COMMIT_BRANCH == "main"'
