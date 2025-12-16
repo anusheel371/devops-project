@@ -65,8 +65,7 @@ kubernetes:
     - echo "=================================================="
     - echo " YOUR APP IS LIVE!"
     - echo "=================================================="
-    - echo "Open your app here:"
-    - minikube service devops-project-service --url
+    - echo "Open your app here:" && minikube service devops-project-service --url=true
     - echo "=================================================="
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
