@@ -58,7 +58,7 @@ Triggered on push to `main` branch with three stages:
 2. Monitor GitLab CI pipeline
 3. On completion:
    - Open two windows of MAC Terminal
-   - Create Minikube service using the following command: "minikube service devops-project-service"
+   - Create Minikube service using the following command: "minikube service devops-project-service" and access it using the URL:- http://localhost:5000/
    - Do port forwarding of application  using the following command: "kubectl port-forward deployment/devops-project 9095:5000" and access it using the URL:- http://localhost:9095/metrics
 
 ### Access Application
