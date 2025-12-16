@@ -7,7 +7,6 @@ This project showcases containerization, private image registry management, Kube
 ##Features
 
 - Modern Node.js + Express app with responsive UI
-- Built-in Prometheus metrics (`/metrics` endpoint) including custom HTTP request duration histogram
 - Docker containerization
 - Image storage in private AWS ECR repository
 - Fully automated GitLab CI/CD pipeline
@@ -29,18 +28,18 @@ This project showcases containerization, private image registry management, Kube
 
 Triggered on push to `main` branch with three stages:
 
-1. **build**  
+1. **Build**  
    - Docker login to AWS ECR  
    - Build and push image to ECR (`:latest`)
 
-2. **deploy**  
+2. **Deploy**  
    - Start Minikube  
    - Create fresh ECR pull secret  
    - Deploy application and NodePort service  
    - Wait for pod readiness  
    - Print application URL
 
-3. **monitoring**  
+3. **Monitoring**  
    - Deploy Grafana  
    - Wait for readiness  
    - Print Grafana URL
@@ -50,18 +49,20 @@ Triggered on push to `main` branch with three stages:
 ### Prerequisites
 - Docker
 - Minikube
-- kubectl
-- AWS CLI (configured with ECR access)
-- GitLab Runner (local shell executor)
+- Kubectl
+- AWS CLI (configured with ECR access using IAM)
+- GitLab Runner (Local shell executor)
 
 ### Execute Pipeline
 1. Push changes to `main` branch
 2. Monitor GitLab CI pipeline
 3. On completion:
-   - Copy **App URL** from deploy stage → open in browser
-   - Copy **Grafana URL** from monitoring stage → open in browser
+   - Open two windows of MAC Terminal
+   - Create Minikube service using the following command: "minikube service devops-project-service"
+   - Do port forwarding of application  using the following command: "kubectl port-forward deployment/devops-project 9095:5000" and access it using the URL:- http://localhost:9095/metrics
 
 ### Access Application
+- Exposing service using Minikube and accessing it using given URL.
 - App URL (e.g., `http://127.0.0.1:xxxxx`) displays the portfolio landing page with tech tiles and description
 
 
