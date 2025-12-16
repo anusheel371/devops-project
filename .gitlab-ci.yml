@@ -7,7 +7,6 @@ stages:
 variables:
   IMAGE_NAME: devops-project
   ECR_REGISTRY: 616085821238.dkr.ecr.ap-south-1.amazonaws.com
-  IMAGE_TAG: $CI_PIPELINE_IID
   AWS_REGION: ap-south-1
 
 docker-build:
@@ -23,7 +22,7 @@ docker-build:
 
 
   script:
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest -f docker/Dockerfile .
+    - docker build -t $IMAGE_NAME:latest -f docker/Dockerfile .
     # - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest
     # - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
@@ -38,25 +37,14 @@ kubernetes:
     - devops
   before_script:
     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-    - which minikube
-    - minikube version
-    - echo "Starting Minikube"
-    - minikube start --driver=docker --force --interactive=false
-    - minikube addons enable registry-creds
-    - minikube addons configure registry-creds
-    - kubectl version --client
-
   script:
-    - echo "Creating Deployment"
-    - sleep 3s
-    - kubectl apply -f k8s/deployment.yaml
-    - echo "Creating Service"
-    - sleep 3s
+    - minikube start --driver=docker --force --interactive=false
+    - kubectl delete secret ecr-secret --ignore-not-found || true
+    - kubectl create secret docker-registry ecr-secret --docker-server=$ECR_REGISTRY --docker-username=AWS --docker-password="$(aws ecr get-login-password --region $AWS_REGION)"
+    - kubectl apply -f k8s/deployment.yaml 
     - kubectl apply -f k8s/service.yaml
-    - echo "Your DevOps app is deployed!"
-    - echo "Access your application here:"
+    - echo " Open your app " 
     - minikube service devops-project-service --url
-
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   
