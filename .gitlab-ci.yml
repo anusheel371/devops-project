@@ -16,9 +16,8 @@ docker-build:
     - devops
   before_script:
     - echo "Logging in to Amazon ECR"
-    - aws ecr get-login-password --region ap-south-1 \
-      | docker login --username AWS --password-stdin \
-        616085821238.dkr.ecr.ap-south-1.amazonaws.com
+    - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 616085821238.dkr.ecr.ap-south-1.amazonaws.com
+
 
 
 
