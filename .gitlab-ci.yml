@@ -54,7 +54,6 @@ kubernetes:
     - if: '$CI_COMMIT_BRANCH == "main"'
   
   
-<<<<<<< HEAD
 monitoring:
   stage: monitoring
   tags:
@@ -72,22 +71,6 @@ monitoring:
     - minikube service grafana --namespace monitoring --url
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
-=======
-# monitoring:
-#   stage: monitoring
-#   tags:
-#     - devops
-#   before_script:
-#     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-#   script:
-#     - echo "Deploying Grafana"
-#     - kubectl apply -f grafana.yaml     
-#     - kubectl apply -f grafana-svc.yaml  
-#     - echo "Waiting a bit..."
-#     - sleep 60s
-#     - echo "Grafana is ready!"
-#     - echo "Access Grafana here:"
-#     - minikube service grafana monitoring --url
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == "main"'
->>>>>>> 96dedb1 (New Changes)
+
+
+
