@@ -15,7 +15,7 @@
 #     - devops
 #   before_script:
 #     - echo "Logging in to Amazon ECR"
-#     - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 616085821238.dkr.ecr.ap-south-1.amazonaws.com
+#     - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
 
 
 
@@ -49,27 +49,8 @@
 #     - echo "minikube service devops-project-service"
 #   rules:
 #     - if: '$CI_COMMIT_BRANCH == "main"'
-# # kubernetes:
-# #   stage: deploy
-# #   tags:
-# #     - devops
-# #   before_script:
-# #     - export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin
-# #   script:
-# #     - minikube start --driver=docker --force --interactive=false
-# #     - kubectl delete secret ecr-secret --ignore-not-found || true
-# #     - kubectl create secret docker-registry ecr-secret --docker-server=$ECR_REGISTRY --docker-username=AWS --docker-password="$(aws ecr get-login-password --region $AWS_REGION)"
-# #     - kubectl apply -f k8s/deployment.yaml && kubectl apply -f k8s/service.yaml
-# #     - echo "Waiting for your app pod to be ready..."
-# #     - sleep 30s   
-# #     - kubectl wait --for=condition=Ready pod -l app=devops-project --timeout=120s  
-# #     - echo "=================================================="
-# #     - echo " YOUR APP IS LIVE!"
-# #     - echo "=================================================="
-# #     - echo "Open your app using the below link:" 
-# #     - echo "$(minikube service devops-project-service --url=true)"
-# #   rules:
-# #     - if: '$CI_COMMIT_BRANCH == "main"'
+
+
   
   
 # monitoring:
