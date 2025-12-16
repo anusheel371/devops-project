@@ -24,23 +24,6 @@ This project showcases containerization, private image registry management, Kube
 - **CI/CD**: GitLab CI (local shell executor)
 - **Monitoring**: Grafana (direct metrics access via port-forward)
 
-##📂 Project Structure
-## 📂 Project Structure
-devops-project / Repository
-app/
-├── index.js
-├── package.json
-docker/
-├── Dockerfile
-k8s/
-├── deployment.yaml
-├── service.yaml         
-monitoring/
-├── grafana.yaml
-├── grafana-svc.yaml
-├── .gitlab-ci.yml
-└── README.md
-
 
 ##  CI/CD Pipeline
 
