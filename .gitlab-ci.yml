@@ -42,6 +42,8 @@ kubernetes:
     - minikube version
     - echo "Starting Minikube"
     - minikube start --driver=docker --force --interactive=false
+    - minikube addons enable registry-creds
+    - minikube addons configure registry-creds
     - kubectl version --client
 
   script:
@@ -51,6 +53,9 @@ kubernetes:
     - echo "Creating Service"
     - sleep 3s
     - kubectl apply -f k8s/service.yaml
+    - echo "Your DevOps app is deployed!"
+    - echo "Access your application here:"
+    - minikube service devops-project-service --url
 
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
@@ -70,7 +75,7 @@ monitoring:
     - sleep 60s
     - echo "Grafana is ready!"
     - echo "Access Grafana here:"
-    - minikube service grafana --namespace monitoring --url
+    - minikube service grafana --url
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
