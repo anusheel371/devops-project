@@ -16,15 +16,18 @@ docker-build:
     - devops
   before_script:
     - echo "Logging in to Amazon ECR"
-    - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin $ECR_REGISTRY
+    - aws ecr get-login-password --region ap-south-1 \
+      | docker login --username AWS --password-stdin \
+        616085821238.dkr.ecr.ap-south-1.amazonaws.com
+
 
 
 
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest -f docker/Dockerfile .
-    - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+    # - docker tag $IMAGE_NAME:$IMAGE_TAG $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - docker tag $IMAGE_NAME:latest $ECR_REGISTRY/$IMAGE_NAME:latest
-    - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+    # - docker push $ECR_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - docker push $ECR_REGISTRY/$IMAGE_NAME:latest
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
