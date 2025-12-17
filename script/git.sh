@@ -33,5 +33,5 @@ git push -u origin "$BRANCH_NAME"
 echo "Pushing changes to branch: $BRANCH_NAME"
 sleep 1s
 
-echo "Work Completed"
+echo "Work Completed!"
 
