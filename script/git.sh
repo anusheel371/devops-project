@@ -14,10 +14,6 @@ if [ ! -d ".git" ]; then
     sleep 1s
 fi
 
-git pull --rebase origin main
-echo "Pulling the changes into local repo"
-sleep 1s
-
 git add .
 echo "Adding all files to staging area..."
 
@@ -27,6 +23,10 @@ sleep 1s
 
 git commit -m "New Changes"
 echo "Committing changes..."
+sleep 1s
+
+git pull --rebase origin main
+echo "Pulling the changes into local repo"
 sleep 1s
 
 git push -u origin "$BRANCH_NAME"
